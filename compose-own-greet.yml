@@ -1,0 +1,20 @@
+services:
+  jenkins:
+    image: foreveranoobie/jenkins-greeting:1.0.0
+    container_name: jenkins
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./security.groovy:/usr/share/jenkins/ref/init.groovy.d/security.groovy
+      - .:/workspace/greeting-app
+    environment:
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
+      JENKINS_ADMIN_USER: ${JENKINS_ADMIN_USER}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD}
+
+
+volumes:
+  jenkins_home:
