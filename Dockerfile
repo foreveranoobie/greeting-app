@@ -1,7 +1,6 @@
 FROM foreveranoobie/jenkins-greeting:1.0.0
 
 USER root
-
 # Install Docker CLI and util-linux (provides setpriv)
 RUN apt-get update && \
     apt-get install -y ca-certificates curl gnupg util-linux && \

@@ -1,10 +1,16 @@
 #!/bin/bash
-set -e
+set -ex
 
 SOCKET="/var/run/docker.sock"
 
+echo Checking socket
+
+ls -la /var/run
+
 if [ -S "$SOCKET" ]; then
-    chmod 666 "$SOCKET"
+    echo Changing privileges
+
+    #chmod 666 "$SOCKET"
 
     # 1. Automatically detect host GID from the mounted docker.sock file
     DOCKER_GID=$(stat -c '%g' "$SOCKET")
